@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import Header from "../components/Header";
+import MobileHeader from "../components/MobileHeader";
+import MobileNav from "../components/MobileNav";
 import { readLocal } from "../../lib/storage";
 
 type SessionLog = {
@@ -14,7 +15,7 @@ type SessionLog = {
   dateKey: string; // yyyy-mm-dd
 };
 
-const STORAGE_LOGS = "breakup_logs_v1";
+const STORAGE_LOGS = "breakapp_logs_v2";
 
 type ChatMessage = { id: string; role: "user" | "assistant"; content: string; ts: number };
 
@@ -160,37 +161,46 @@ export default function ChatPage() {
   };
 
   return (
-    <div className="min-h-screen">
-      <Header />
-      <main className="max-w-5xl mx-auto px-4 py-6 grid gap-4">
-        <h1 className="text-2xl font-semibold">Chat de IA (simulado)</h1>
-        <div ref={containerRef} className="glass p-4 h-[60vh] overflow-y-auto grid content-start gap-3">
+    <div className="min-h-screen bg-gradient-to-b from-white via-gray-50 to-gray-100 pb-nav">
+      <MobileHeader title="Chat IA" />
+      <main className="px-4 py-6 space-y-5 mobile-scroll hide-scrollbar">
+        <div ref={containerRef} className="glass p-6 h-[calc(100vh-280px)] overflow-y-auto flex flex-col gap-4 hide-scrollbar">
           {messages.map((msg) => (
-            <div key={msg.id} className={`max-w-[80%] px-4 py-2 rounded-2xl ${
-              msg.role === "assistant"
-                ? "self-start bg-white/10 border border-white/15"
-                : "self-end text-background"}`}
-                style={msg.role === "user" ? { backgroundImage: "linear-gradient(135deg, var(--accent), var(--accent-2))" } : {}}>
-              <div className="text-xs opacity-70 mb-1">{msg.role === "assistant" ? "IA" : "Tú"}</div>
-              <div className="whitespace-pre-wrap text-sm">{msg.content}</div>
+            <div 
+              key={msg.id} 
+              className={`message-bubble ${
+                msg.role === "user" ? "user ml-auto" : "assistant mr-auto"
+              }`}
+            >
+              <div className="text-xs opacity-80 mb-2 font-semibold uppercase tracking-wide">
+                {msg.role === "assistant" ? "🤖 Asistente IA" : "👤 Tú"}
+              </div>
+              <div className="whitespace-pre-wrap text-sm leading-relaxed">{msg.content}</div>
             </div>
           ))}
           <div ref={endRef} />
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-3">
           <input
-            className="flex-1 px-3 py-2 rounded-md bg-black/10 border border-white/10"
-            placeholder="Pregúntale cómo optimizar tu día, hábitos o tiempo libre"
+            className="flex-1 modern-input py-4 text-base"
+            placeholder="Escribe tu pregunta..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" ? send() : undefined}
           />
-          <button className="btn-primary" onClick={send}>Enviar</button>
+          <button 
+            className="px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-500 text-white font-bold shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200 tap-active" 
+            onClick={send}
+          >
+            <span className="text-xl">➤</span>
+          </button>
         </div>
-        <div className="opacity-80 text-xs">
-          Respuestas simuladas usando tus registros locales. No se envían datos a servidores.
+        <div className="text-xs text-gray-600 text-center p-4 glass rounded-2xl">
+          <p className="font-semibold text-gray-700 mb-1">💬 IA simulada local</p>
+          <p className="text-gray-500">Sin conexión a internet. Respuestas basadas en tus datos locales.</p>
         </div>
       </main>
+      <MobileNav />
     </div>
   );
 }

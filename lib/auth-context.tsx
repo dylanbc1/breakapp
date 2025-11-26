@@ -2,21 +2,27 @@
 
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 
-type User = {
+export type UserRole = "student" | "corporate" | "admin";
+
+export type User = {
   id: string;
   name: string;
   email: string;
+  role: UserRole;
+  organizationId?: string; // Para agrupar usuarios de la misma organización
+  department?: string; // Departamento o área
+  joinedAt: number;
 };
 
 type AuthContextValue = {
   user: User | null;
-  login: (email: string, name?: string) => void;
+  login: (email: string, name: string, role: UserRole, organizationId?: string, department?: string) => void;
   logout: () => void;
 };
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-const STORAGE_KEY = "breakup_user_v1";
+const STORAGE_KEY = "breakapp_user_v2";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -28,11 +34,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch {}
   }, []);
 
-  const login = (email: string, name?: string) => {
+  const login = (email: string, name: string, role: UserRole, organizationId?: string, department?: string) => {
     const nextUser: User = {
       id: email,
       email,
-      name: name || email.split("@")[0],
+      name,
+      role,
+      organizationId,
+      department,
+      joinedAt: Date.now(),
     };
     setUser(nextUser);
     try {

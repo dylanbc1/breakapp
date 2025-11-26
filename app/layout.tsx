@@ -16,11 +16,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Breakup",
-    template: "%s · Breakup",
+    default: "BreakApp",
+    template: "%s · BreakApp",
   },
   description:
-    "Breakup: gestiona tu tiempo con bloques inteligentes, descansos activos y consejos semanales basados en tus hábitos.",
+    "BreakApp: App móvil de gestión de descansos y productividad para estudiantes y equipos corporativos. Control de actividad, reportes detallados y análisis de comportamiento.",
   keywords: [
     "productividad",
     "tiempo",
@@ -28,25 +28,47 @@ export const metadata: Metadata = {
     "descansos activos",
     "estudio",
     "trabajo",
-    "hábitos",
+    "corporativo",
+    "estudiantes",
+    "reportes",
+    "análisis",
+    "bienestar",
+    "app móvil",
   ],
   openGraph: {
-    title: "Breakup",
+    title: "BreakApp",
     description:
-      "Gestiona tu tiempo con bloques inteligentes, descansos activos y consejos semanales.",
-    url: "https://breakup.local",
-    siteName: "Breakup",
+      "App móvil de gestión de descansos y productividad para estudiantes y equipos corporativos.",
+    url: "https://breakapp.local",
+    siteName: "BreakApp",
     locale: "es_ES",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Breakup",
+    title: "BreakApp",
     description:
-      "Gestiona tu tiempo con bloques inteligentes, descansos activos y consejos semanales.",
+      "App móvil de gestión de descansos y productividad para estudiantes y equipos corporativos.",
   },
   icons: {
     icon: "/favicon.ico",
+    apple: "/favicon.ico",
+  },
+  manifest: "/manifest.json",
+  viewport: {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 1,
+    userScalable: false,
+    viewportFit: "cover",
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "BreakApp",
+  },
+  formatDetection: {
+    telephone: false,
   },
 };
 
